@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build outputs (STM32 / PlatformIO / CMake)
+build/
+.pio/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
