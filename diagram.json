@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "author": "SteerLink V5",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -155,
+      "left": -130,
+      "attrs": { "horn": "double" }
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "joy1",
+      "top": 200,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "arm_sw",
+      "top": -90,
+      "left": 210,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra1",
+      "top": -160,
+      "left": 70,
+      "attrs": { "distance": "120" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 35,
+      "left": 215,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_brake",
+      "top": 175,
+      "left": 215,
+      "attrs": { "color": "red", "label": "BRAKE/AEB" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_brake",
+      "top": 225,
+      "left": 205,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_head",
+      "top": 175,
+      "left": 285,
+      "attrs": { "color": "white", "label": "HEAD" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_head",
+      "top": 225,
+      "left": 275,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 165,
+      "left": 355,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ml_pwm",
+      "top": -10,
+      "left": -210,
+      "attrs": { "color": "blue", "label": "L_ENA" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ml_pwm",
+      "top": 35,
+      "left": -220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ml_fwd",
+      "top": -10,
+      "left": -155,
+      "attrs": { "color": "green", "label": "L_IN1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ml_fwd",
+      "top": 35,
+      "left": -165,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ml_rev",
+      "top": -10,
+      "left": -100,
+      "attrs": { "color": "yellow", "label": "L_IN2" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ml_rev",
+      "top": 35,
+      "left": -110,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mr_pwm",
+      "top": 80,
+      "left": -210,
+      "attrs": { "color": "blue", "label": "R_ENB" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mr_pwm",
+      "top": 125,
+      "left": -220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mr_fwd",
+      "top": 80,
+      "left": -155,
+      "attrs": { "color": "green", "label": "R_IN3" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mr_fwd",
+      "top": 125,
+      "left": -165,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mr_rev",
+      "top": 80,
+      "left": -100,
+      "attrs": { "color": "yellow", "label": "R_IN4" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mr_rev",
+      "top": 125,
+      "left": -110,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "servo1:PWM", "esp:13", "orange", [] ],
+    [ "servo1:V+", "esp:5V", "red", [] ],
+    [ "servo1:GND", "esp:GND.1", "black", [] ],
+
+    [ "ultra1:VCC", "esp:5V", "red", [] ],
+    [ "ultra1:TRIG", "esp:5", "cyan", [] ],
+    [ "ultra1:ECHO", "esp:18", "purple", [] ],
+    [ "ultra1:GND", "esp:GND.2", "black", [] ],
+
+    [ "oled1:VCC", "esp:3V3", "red", [] ],
+    [ "oled1:GND", "esp:GND.2", "black", [] ],
+    [ "oled1:SDA", "esp:21", "blue", [] ],
+    [ "oled1:SCL", "esp:22", "green", [] ],
+
+    [ "joy1:HORZ", "esp:34", "gold", [] ],
+    [ "joy1:VERT", "esp:35", "orange", [] ],
+    [ "joy1:SEL", "esp:19", "gray", [] ],
+    [ "joy1:VCC", "esp:3V3", "red", [] ],
+    [ "joy1:GND", "esp:GND.2", "black", [] ],
+
+    [ "arm_sw:1", "esp:GND.2", "black", [] ],
+    [ "arm_sw:2", "esp:23", "lime", [] ],
+
+    [ "esp:4", "led_brake:A", "red", [] ],
+    [ "led_brake:C", "r_brake:1", "black", [] ],
+    [ "r_brake:2", "esp:GND.2", "black", [] ],
+
+    [ "esp:16", "led_head:A", "white", [] ],
+    [ "led_head:C", "r_head:1", "black", [] ],
+    [ "r_head:2", "esp:GND.2", "black", [] ],
+
+    [ "esp:17", "buzzer1:1", "violet", [] ],
+    [ "buzzer1:2", "esp:GND.2", "black", [] ],
+
+    [ "esp:25", "led_ml_pwm:A", "blue", [] ],
+    [ "led_ml_pwm:C", "r_ml_pwm:1", "black", [] ],
+    [ "r_ml_pwm:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:26", "led_ml_fwd:A", "green", [] ],
+    [ "led_ml_fwd:C", "r_ml_fwd:1", "black", [] ],
+    [ "r_ml_fwd:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:27", "led_ml_rev:A", "yellow", [] ],
+    [ "led_ml_rev:C", "r_ml_rev:1", "black", [] ],
+    [ "r_ml_rev:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:32", "led_mr_pwm:A", "blue", [] ],
+    [ "led_mr_pwm:C", "r_mr_pwm:1", "black", [] ],
+    [ "r_mr_pwm:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:14", "led_mr_fwd:A", "green", [] ],
+    [ "led_mr_fwd:C", "r_mr_fwd:1", "black", [] ],
+    [ "r_mr_fwd:2", "esp:GND.1", "black", [] ],
+
+    [ "esp:33", "led_mr_rev:A", "yellow", [] ],
+    [ "led_mr_rev:C", "r_mr_rev:1", "black", [] ],
+    [ "r_mr_rev:2", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
