@@ -19,3 +19,6 @@ build/
 .idea/
 *.swp
 .DS_Store
+
+# FreeCAD backups
+*.FCBak
