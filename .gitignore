@@ -22,3 +22,12 @@ build/
 
 # FreeCAD backups
 *.FCBak
+
+# CAD intermediate & FEA solver caches (V6)
+hardware/cad/v6/fea/
+hardware/cad/v6/parts_step/
+hardware/cad/v6/components/
+*.frd
+*.cvg
+*.sta
+*.12d
