@@ -20,13 +20,19 @@ build/
 *.swp
 .DS_Store
 
-# FreeCAD backups
+# FreeCAD backups & logs
 *.FCBak
+*.log
 
-# CAD intermediate & FEA solver caches (V6)
-hardware/cad/v6/fea/
-hardware/cad/v6/parts_step/
+# CAD Python generators, test suites, intermediate & FEA solver caches
+hardware/cad/**/*.py
+hardware/cad/**/tests/
+hardware/cad/**/parts_step/
+hardware/cad/**/fea/
 hardware/cad/v6/components/
+hardware/cad/v6_tt_front/components/
+hardware/cad/**/*_build_manifest.json
+hardware/cad/**/results_*.json
 *.frd
 *.cvg
 *.sta
